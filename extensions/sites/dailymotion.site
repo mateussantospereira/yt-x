@@ -1,0 +1,83 @@
+#!/usr/bin/env sh
+# shellcheck disable=SC3043,SC2034,SC1090
+# ==============================================================================
+# Dailymotion Site Extension for yt-x
+# uses --no-flat-playlist to ensure we get all metadata for each video
+# in the playlist, which makes the ui nicer
+# even if it takes longer to fetch the playlist initially
+# ==============================================================================
+
+__menu_dailymotion_search() {
+  local search_term
+  local url
+
+  search_term="$(ui_prompt "Enter Dailymotion search query" | jq -Rr '@uri')"
+  [ -z "$search_term" ] && return
+
+  url="https://www.dailymotion.com/search/$search_term/videos"
+
+  STATE_CURRENT_PLAYLIST_START=1
+  STATE_CURRENT_PLAYLIST_END="$CONFIG_PER_PAGE"
+
+  _fetch_playlist "$url" --no-flat-playlist
+  _state_push
+
+  menu_playlist_explorer
+}
+
+__menu_dailymotion_user() {
+  local user_name
+  local url
+
+  user_name="$(ui_prompt "Enter Dailymotion username")"
+  [ -z "$user_name" ] && return
+
+  url="https://www.dailymotion.com/$user_name"
+
+  STATE_CURRENT_PLAYLIST_START=1
+  STATE_CURRENT_PLAYLIST_END="$CONFIG_PER_PAGE"
+
+  _fetch_playlist "$url" --no-flat-playlist
+  _state_push
+  menu_playlist_explorer
+}
+
+__menu_dailymotion_playlist() {
+  local playlist_id
+  local url
+
+  playlist_id="$(ui_prompt "Enter Dailymotion Playlist ID or URL")"
+  [ -z "$playlist_id" ] && return
+
+  case "$playlist_id" in
+  http://* | https://*) url="$playlist_id" ;;
+  *) url="https://www.dailymotion.com/playlist/$playlist_id" ;;
+  esac
+
+  STATE_CURRENT_PLAYLIST_START=1
+  STATE_CURRENT_PLAYLIST_END="$CONFIG_PER_PAGE"
+
+  _fetch_playlist "$url" --no-flat-playlist
+  _state_push
+  menu_playlist_explorer
+}
+
+_menu_dailymotion() {
+  local actions
+  actions="\
+${THEME_FZF_ICON_COLOR_PRIMARY}${THEME_RESET}  Search Dailymotion
+${THEME_FZF_ICON_COLOR_PRIMARY}${THEME_RESET}  Explore User
+${THEME_FZF_ICON_COLOR_PRIMARY}󰐑${THEME_RESET}  Explore Playlist
+${THEME_FZF_ICON_COLOR_PRIMARY}${THEME_RESET}  ${TXT_MENU_BACK}"
+
+  while true; do
+    action="$(printf "%s" "$actions" | ui_launcher "Dailymotion Menu" | sed 's/.*  //g')"
+    case "$action" in
+    "Search Dailymotion") __menu_dailymotion_search ;;
+    "Explore User") __menu_dailymotion_user ;;
+    "Explore Playlist") __menu_dailymotion_playlist ;;
+    "$TXT_MENU_BACK" | "") break ;;
+    *) _ui_notify_error "$TXT_MENU_INVALID_ACTION" ;;
+    esac
+  done
+}
