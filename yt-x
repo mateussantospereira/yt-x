@@ -786,8 +786,8 @@ __load_default_theme() {
   THEME_ESC="$(printf '\033')"
 
   if $CLI_SUPPORTS_TRUE_COLOR && $CONFIG_ENABLE_COLORS; then
-    # Tokyo Night: Cyan (#2ac3de)
-    THEME_FZF_ICON_COLOR_PRIMARY="$(printf '\033[38;2;42;195;222m')"
+    # Legacy: Green (#afd75f)
+    THEME_FZF_ICON_COLOR_PRIMARY="$(printf '\033[38;2;175;215;95m')"
 
     # Tokyo Night: Dark3 (#545c7e)
     # THEME_FZF_ICON_COLOR_SECONDARY="$(printf '\033[38;2;84;92;126m')"
@@ -798,14 +798,14 @@ __load_default_theme() {
     # Tokyo Night: Pink (#ff007c)
     THEME_FZF_ICON_COLOR_ERROR="$(printf '\033[38;2;255;0;124m')"
 
-    # Tokyo Night: Foreground (#c0caf5)
-    THEME_FZF_PREVIEW_TITLE="$(printf '\033[38;2;192;202;245m')"
+    # White (#ffffff)
+    THEME_FZF_PREVIEW_TITLE="$(printf '\033[38;2;255;255;255m')"
 
-    # Tokyo Night: Cyan (#2ac3de)
-    THEME_FZF_PREVIEW_KEY="$(printf '\033[38;2;42;195;222m')"
+    # Legacy: Green (#afd75f)
+    THEME_FZF_PREVIEW_KEY="$(printf '\033[38;2;175;215;95m')"
 
-    # Tokyo Night: Dark3 (#545c7e)
-    THEME_FZF_PREVIEW_VALUE="$(printf '\033[38;2;88;91;112m')"
+    # Legacy/Config: Light gray (#d0d0d0)
+    THEME_FZF_PREVIEW_VALUE="$(printf '\033[38;2;208;208;208m')"
 
     # Tokyo Night: Dark3 (#545c7e)
     THEME_FZF_PREVIEW_DIVIDER="$(printf '\033[38;2;88;91;112m')"
