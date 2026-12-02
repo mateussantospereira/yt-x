@@ -163,7 +163,7 @@ CMD_INPUT=""
 # CONFIGURATION & ENVIRONMENT
 # ==============================================================================
 __load_default_config() {
-  : "${CONFIG_AUTOLOADED_EXTENSIONS:=}"
+  : "${CONFIG_AUTOLOADED_EXTENSIONS:=langs/br.lang}"
   : "${CONFIG_ENABLE_COLORS:=true}"
   : "${CONFIG_LAUNCHER:=fzf}"
   : "${CONFIG_ENABLE_PREVIEW:=true}"
